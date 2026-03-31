@@ -16,27 +16,19 @@
                 extend: {
                     colors: {
                         brand: {
-                            red: '#e02424',
-                            green: '#1b4332',
-                            lightGreen: '#eefcf5',
-                            cardGreen: '#d8f3dc',
-                            brown: '#9c6644',
-                            dark: '#1c5225', 
-                            light: '#e6f2eb', 
+                            primary: '#d0d712', // Lima del logo
+                            dark: '#1a1a1a',    // Negro fitness
+                            red: '#e02424',     // Rojo para alertas/ofertas
                             'dark-green': '#1b4332',
                             'gold': '#EAB308',
-                            'vibrant-green': '#22c55e',
-                            'text-dark': '#334155'
+                            'text-dark': '#1a1a1a'
                         },
-                        'custom-light-green': '#E8F6EE',
-                        'custom-dark-green': '#175C34',
-                        'bg-mint': '#e8f3ec',
-                        'text-dark-green': '#1a4e28',
+                        'custom-lime': '#d0d712',
+                        'custom-dark': '#1a1a1a',
                     },
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
-                        montserrat: ['Montserrat', 'sans-serif'],
-                        serifItalic: ['Playfair Display', 'serif']
+                        montserrat: ['Montserrat', 'sans-serif']
                     }
                 }
             }
@@ -83,15 +75,19 @@
 
 <body class="antialiased text-gray-800 flex flex-col min-h-screen">
     <!-- BEGIN: Top Banner -->
-    <div class="bg-brand-red text-white text-center py-2 text-xs font-semibold tracking-wider uppercase" data-purpose="top-banner">
-        CLIC AQUÍ - PAGA EN CASA | Envío Gratis - Pago Seguro
+    <div class="bg-brand-primary text-brand-dark text-center py-2 text-xs font-black tracking-wider uppercase" data-purpose="top-banner">
+        ¡ENVÍOS A TODO EL PERÚ CON SHALOM! - PAGA AL RECIBIR
     </div>
     <!-- END: Top Banner -->
     
     <!-- BEGIN: Header -->
-    <header class="bg-white py-4 px-6 md:px-12 border-b border-gray-100 sticky top-0 z-50 shadow-sm transition-all" data-purpose="main-header">
+    <header class="bg-brand-dark py-4 px-6 md:px-12 border-b border-brand-primary/20 sticky top-0 z-50 shadow-sm transition-all" data-purpose="main-header">
         <div class="max-w-7xl mx-auto flex items-center justify-between">
-            <div class="text-xl font-bold text-brand-green tracking-tight">Botanical Apothecary</div>
+            <div class="flex items-center gap-2">
+                <img src="./assets/logo/LOGO%20MANCUERNAS.svg" alt="Mancuernas Perú Logo" class="h-10 md:h-12 w-auto">
+                <div class="hidden md:block text-2xl font-black text-brand-primary tracking-tighter uppercase">Mancuernas Perú</div>
+            </div>
+            <a href="https://wa.me/51937076421" class="bg-brand-primary text-brand-dark px-4 py-2 rounded-full font-bold text-sm hover:scale-105 transition-transform">PEDIR AHORA</a>
         </div>
     </header>
     <!-- END: Header -->
@@ -193,10 +189,12 @@
         <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
             <!-- Brand Info -->
             <div class="col-span-1">
-                <h4 class="text-lg font-bold text-brand-green mb-4">Botanical Apothecary</h4>
-                <p class="text-sm text-gray-600 mb-6">
-                    Nuestra misión es llevar la pureza de la naturaleza a tu hogar con estándares de grado farmacéutico.
-                    Calidad garantizada en cada gota.
+                <div class="flex items-center gap-2 mb-4">
+                    <img src="./assets/logo/LOGO%20MANCUERNAS.svg" alt="Mancuernas Perú Logo" class="h-8 w-auto">
+                    <h4 class="text-lg font-black text-brand-primary uppercase">Mancuernas Perú</h4>
+                </div>
+                <p class="text-sm text-gray-300 mb-6">
+                    Tu gimnasio completo en un maletín. Equipos de alta calidad para que entrenes como un profesional sin salir de casa.
                 </p>
                 <div class="flex items-center space-x-4 text-sm text-gray-600 font-semibold">
                     <div class="flex items-center space-x-1">
@@ -236,25 +234,25 @@
                 </ul>
             </div>
         </div>
-        <div class="text-center text-xs text-gray-500 pt-8 border-t border-gray-200">
-            © 2024 Botanical Apothecary. Vitalidad Natural, Respaldada Científicamente.
+        <div class="text-center text-xs text-gray-400 pt-8 border-t border-white/10">
+            © 2024 Mancuernas Perú. Al Precio Justo.
         </div>
     </footer>
     <!-- END: Footer -->
 
     <!-- FLOATING CTA BAR (Bottom Sticky) -->
-    <div class="fixed bottom-0 left-0 w-full bg-[#c62222] text-white py-3 px-4 flex justify-center items-center shadow-[0_-4px_10px_rgba(0,0,0,0.3)] z-[100] cursor-pointer hover:bg-red-800 transition-colors border-t-4 border-[#a31a1b]">
+    <a href="https://wa.me/51937076421?text=Hola,%20deseo%20comprar%20el%20Set%20de%20Mancuernas%20de%2020kg%20en%20oferta" class="fixed bottom-0 left-0 w-full bg-brand-primary text-brand-dark py-3 px-4 flex justify-center items-center shadow-[0_-4px_10px_rgba(0,0,0,0.3)] z-[100] cursor-pointer hover:bg-brand-primary/90 transition-colors border-t-2 border-white/20 no-underline">
         <div class="flex items-center gap-3">
-            <svg class="w-8 h-8 md:w-10 md:h-10 text-white/90 drop-shadow-md" fill="currentColor" viewBox="0 0 20 20">
+            <svg class="w-8 h-8 md:w-10 md:h-10 text-brand-dark/90 drop-shadow-md" fill="currentColor" viewBox="0 0 20 20">
                 <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
                 <path d="M3 4a1 1 0 00-1 1v10h1.25a2.5 2.5 0 014.5 0H11.25a2.5 2.5 0 014.5 0H17v-4.724a2 2 0 00-.586-1.414l-2.69-2.69A2 2 0 0012.31 6H11V5a1 1 0 00-1-1H3zm9 2h.31l2.69 2.69c.125.125.187.3.187.48.069.176.103.364.103.554H12V6z" />
             </svg>
             <div class="flex flex-col">
-                <span class="text-base md:text-xl font-bold uppercase tracking-widest leading-none drop-shadow-md">CLIC AQUÍ - PAGA EN CASA</span>
-                <span class="text-[0.7rem] md:text-sm font-medium text-red-100 tracking-wide leading-none mt-1">Envio Gratis - Pago Seguro</span>
+                <span class="text-base md:text-xl font-black uppercase tracking-widest leading-none drop-shadow-sm">COMPRAR AHORA - PAGA EN CASA</span>
+                <span class="text-[0.7rem] md:text-sm font-bold tracking-wide leading-none mt-1">Envío con Shalom S/. 20 a todo el Perú</span>
             </div>
         </div>
-    </div>
+    </a>
     
     <!-- Padding extra al final del body para que el footer real no quede oculto detrás de la barra pegajosa -->
     <style> body { padding-bottom: 74px; } </style>

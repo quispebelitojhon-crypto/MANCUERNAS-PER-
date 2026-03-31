@@ -10,156 +10,135 @@
 <body class="antialiased text-gray-800">
 
     <!-- BEGIN: Hero Section -->
-    <section class="relative w-full overflow-hidden bg-[#e4f1eb]" data-purpose="hero-section">
+    <section class="relative w-full overflow-hidden bg-brand-dark" data-purpose="hero-section">
         
-        <!-- CONTENT CONTAINER (Contenedor que limita el ancho total en PC) -->
-        <div class="relative z-10 w-full max-w-7xl mx-auto pt-6 pb-2 px-4 flex flex-col min-h-[500px]">
+        <!-- CONTENT CONTAINER -->
+        <div class="relative z-10 w-full max-w-7xl mx-auto pt-8 pb-12 px-6 flex flex-col md:flex-row items-center min-h-[600px] gap-8">
             
-            <!-- THE WOMAN IMAGE (Ahora dentro del contenedor para no alejarse del texto) -->
-            <img alt="Mujer sosteniendo el producto" 
-                 src="./assets/img/01_woman_holding_product.png"
-                 class="absolute top-0 right-0 w-[55%] md:w-1/2 max-w-[500px] object-cover object-top z-0 select-none mix-blend-darken filter contrast-125">
-
-            
-            <!-- TYPOGRAPHY -->
-            <div class="flex flex-col">
-                <h2 class="text-lg md:text-2xl font-extrabold text-[#115a3a] tracking-tight">El dúo natural que tu</h2>
-                <h1 class="text-[4rem] md:text-[6rem] lg:text-[8rem] font-black text-[#115a3a] leading-[0.8] tracking-tighter -ml-1">
-                    cuerpo
+            <!-- LEFT CONTENT: TYPOGRAPHY & BENEFITS -->
+            <div class="flex flex-col flex-1 z-10">
+                <h2 class="text-brand-primary text-xl md:text-2xl font-black uppercase tracking-widest mb-2 italic">
+                    ENTRENA COMO UN PRO
+                </h2>
+                <h1 class="text-[3.5rem] md:text-[5rem] lg:text-[7rem] font-black text-white leading-[0.8] tracking-tighter mb-4 uppercase">
+                    TU GYM EN <span class="text-brand-primary italic">CASA</span>
                 </h1>
-                <h2 class="text-lg font-extrabold text-[#1ea768] mt-1 mb-2 tracking-tight">estaba pidiendo</h2>
                 
-                <p class="text-[0.95rem] md:text-lg font-bold text-[#115a3a] leading-tight max-w-[220px] md:max-w-xs mt-2">
-                    Aceite de Orégano + Semilla Negra = <span class="text-[#1ea768]">defensas a otro nivel</span>
+                <p class="text-lg md:text-xl font-bold text-gray-300 leading-tight max-w-md mb-8">
+                    Set de Mancuernas 20kg Cromadas + Adaptador a Barra Larga. <span class="text-brand-primary underline">Calidad York Original.</span>
                 </p>
-            </div>
 
-            <!-- BENEFITS LIST (Left side) -->
-            <div class="mt-6 flex flex-col gap-3 max-w-[50%] md:max-w-sm">
-                <!-- 1 -->
-                <div class="flex items-start gap-2">
-                    <svg class="w-6 h-6 text-[#115a3a] shrink-0 stroke-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-                    </svg>
-                    <p class="text-xs md:text-sm font-bold text-[#115a3a] leading-tight">Refuerza tu sistema inmune naturalmente</p>
-                </div>
-                <!-- 2 -->
-                <div class="flex items-start gap-2">
-                    <svg class="w-6 h-6 text-[#115a3a] shrink-0 stroke-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                    </svg>
-                    <p class="text-xs md:text-sm font-bold text-[#115a3a] leading-tight">Alivia molestias respiratorias y resfriados</p>
-                </div>
-                <!-- 3 -->
-                <div class="flex items-start gap-2">
-                    <svg class="w-6 h-6 text-[#115a3a] shrink-0 stroke-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 18.657A8 8 0 016.343 7.343S7 9 9 10c0-2 .5-5 2.986-7C14 5 16.09 5.777 17.656 7.343A7.975 7.975 0 0120 13a7.975 7.975 0 01-2.343 5.657z" />
-                    </svg>
-                    <p class="text-xs md:text-sm font-bold text-[#115a3a] leading-tight">Poder antibacteriano y antioxidante</p>
-                </div>
-                <!-- 4 -->
-                <div class="flex items-start gap-2">
-                    <svg class="w-6 h-6 text-[#115a3a] shrink-0 stroke-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-                    </svg>
-                    <p class="text-xs md:text-sm font-bold text-[#115a3a] leading-tight">100% natural, sin químicos ni rellenos</p>
-                </div>
-            </div>
-            
-            <!-- FLOATING HAND/POUCH WITH THE "LIBRE DE" SILVER SHIELD -->
-            <div class="relative w-full mt-4 h-64 flex justify-between items-end">
-                
-                <!-- Pack Image (Hand holding) left-aligned slightly -->
-                <img alt="Bolsas de Orégano" class="absolute bottom-0 left-[-20px] md:left-20 w-[60%] md:w-[40%] max-w-[280px] drop-shadow-2xl z-10"
-                    src="./assets/img/01_hero_mano_sosteniendo_empaque.png" />
-                
-                <!-- Huge CSS Gradient Shield for "LIBRE DE..." exactly like the image -->
-                <!-- Translating to Tailwind: a bold hexagonal / shield shape -->
-                <div class="absolute bottom-6 right-0 w-[55%] max-w-[200px] z-20 transform hover:scale-105 transition-transform">
-                    <div class="relative w-full pb-[110%] rounded-xl">
-                        <!-- Shield Background -->
-                        <div class="absolute inset-0 bg-gradient-to-br from-[#c1d9c7] via-[#f8fcf9] to-[#8fae98] 
-                                    rounded-t-xl rounded-b-[4rem] border-[6px] border-[#eff7f2] shadow-2xl flex flex-col items-center justify-center p-2 text-center"
-                                    style="box-shadow: inset 0 0 20px rgba(0,0,0,0.1), 0 10px 20px rgba(0,0,0,0.4);">
-                            <!-- Inner dark green shield -->
-                            <div class="w-[95%] h-[95%] bg-gradient-to-b from-[#1bac60] to-[#0a562c] rounded-t-lg rounded-b-[3.5rem] flex flex-col items-center justify-center pt-2 pb-4 shadow-inner" style="box-shadow: inset 0 0 10px rgba(0,0,0,0.5);">
-                                <h3 class="text-white font-bold text-[0.6rem] uppercase tracking-widest opacity-80 leading-none">Libre De:</h3>
-                                <p class="text-white font-bold text-[1.4rem] tracking-tight leading-none mt-1" style="text-shadow: 1px 1px 0px rgba(0,0,0,0.5);">SOYA</p>
-                                <div class="w-1/2 h-[1px] bg-white/30 my-[2px]"></div>
-                                <p class="text-white font-bold text-[0.8rem] tracking-tight leading-none" style="text-shadow: 1px 1px 0px rgba(0,0,0,0.5);">LÁCTEOS</p>
-                                <div class="w-1/2 h-[1px] bg-white/30 my-[2px]"></div>
-                                <p class="text-white font-bold text-[0.7rem] tracking-tighter leading-none text-center" style="text-shadow: 1px 1px 0px rgba(0,0,0,0.5);">FRUTOS<br/>SECOS</p>
-                                <div class="w-1/3 h-[1px] bg-white/30 my-[2px]"></div>
-                                <p class="text-white font-bold text-[0.8rem] tracking-tight leading-none" style="text-shadow: 1px 1px 0px rgba(0,0,0,0.5);">OMG</p>
-                            </div>
+                <!-- BENEFITS LIST -->
+                <div class="flex flex-col gap-4 mb-8">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-primary p-1 rounded-full text-brand-dark">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
                         </div>
+                        <p class="text-white font-bold text-sm md:text-base">Acero Cromado Macizo (No se oxida)</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-primary p-1 rounded-full text-brand-dark">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        <p class="text-white font-bold text-sm md:text-base">Convertible de Mancuernas a Barra de 1 metro</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <div class="bg-brand-primary p-1 rounded-full text-brand-dark">
+                            <svg class="w-5 h-5 fill-current" viewBox="0 0 20 20"><path d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z"/></svg>
+                        </div>
+                        <p class="text-white font-bold text-sm md:text-base">Incluye Maletín Rígido de Transporte York</p>
                     </div>
                 </div>
+
+                <!-- CTA BUTTON -->
+                <a href="https://wa.me/51937076421?text=Hola,%20deseo%20comprar%20el%20Set%20de%20Mancuernas%20de%2020kg%20en%20oferta"
+                   class="bg-brand-primary text-brand-dark text-center py-4 px-8 rounded-xl font-black text-xl md:text-2xl hover:scale-105 transition-transform shadow-xl w-fit uppercase">
+                    ¡PEDIR AHORA! S/. 160
+                </a>
+            </div>
+
+            <!-- RIGHT CONTENT: THE PRODUCT IMAGE -->
+            <div class="flex-1 relative">
+                <div class="absolute -inset-4 bg-brand-primary/20 blur-3xl rounded-full z-0"></div>
+                <img alt="Set de Mancuernas 20kg York Completo" 
+                     src="./assets/img/01_hero_set_completo.jpg"
+                     class="relative z-10 w-full drop-shadow-[0_20px_50px_rgba(208,215,18,0.3)] transform hover:rotate-2 transition-transform duration-500">
+                
+                <!-- Floating Info Badge -->
+                <div class="absolute top-0 right-0 bg-white p-3 rounded-2xl shadow-xl z-20 transform rotate-12 border-2 border-brand-primary animate-bounce">
+                    <p class="text-brand-dark font-black text-center leading-none">
+                        OFERTA<br><span class="text-2xl">LIMITADA</span>
+                    </p>
+                </div>
             </div>
         </div>
 
-        <!-- DIAGONAL SLANT BOTTOM SHADOW TO GREEN. USING SVG BACKGROUND -->
-        <div class="absolute bottom-0 w-full z-0 h-40">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full text-[#15a45a] fill-current">
-                <!-- Diagonal from left-bottom to right-top -->
-                <polygon points="0,100 100,20 100,100" />
-            </svg>
-        </div>
+        <!-- DECORATIVE BOTTOM -->
+        <div class="absolute bottom-0 w-full z-0 h-24 bg-gradient-to-t from-brand-primary/10 to-transparent"></div>
     </section>
 
-    <!-- BEGIN: PRICING CARDS ON SOLID VIBRANT GREEN -->
-    <section class="bg-[#15a45a] w-full relative z-20 pt-1 pb-6 px-2">
-        <div class="max-w-4xl mx-auto">
+    <!-- BEGIN: PRICING & TRUST -->
+    <section class="bg-brand-dark w-full relative z-20 py-12 px-4 border-t border-white/5">
+        <div class="max-w-6xl mx-auto flex flex-col items-center">
             
-            <!-- Cards Container: 3 Cols -->
-            <div class="grid grid-cols-3 gap-2 px-1">
+            <h3 class="text-white text-3xl md:text-4xl font-black text-center mb-10 uppercase tracking-tighter">
+                OFERTA ÚNICA <span class="text-brand-primary">DE LANZAMIENTO</span>
+            </h3>
+
+            <!-- PRODUCT CARD -->
+            <div class="w-full max-w-4xl bg-gradient-to-br from-neutral-800 to-black rounded-[2.5rem] p-8 md:p-12 border-2 border-brand-primary/30 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.7)] flex flex-col md:flex-row gap-10 items-center">
                 
-                <!-- CARD 1 -->
-                <div class="bg-gradient-to-b from-[#0b6436] to-[#07391d] rounded-2xl p-2 pb-3 text-center relative mt-12 border-2 border-[#1bac60] shadow-[0_5px_15px_rgba(0,0,0,0.3)]">
-                    <img src="./assets/img/01_precios_1_unidad.png" class="absolute -top-12 left-1/2 transform -translate-x-1/2 w-[70px] drop-shadow-xl z-20" alt="1 unidad oregano">
-                    <div class="mt-4 flex flex-col items-center justify-center">
-                        <span class="text-white font-black text-sm md:text-xl leading-none">1 unidad</span>
-                        <span class="text-green-300 font-bold text-[0.6rem] md:text-sm mt-1">(150 cápsulas)</span>
-                        <span class="text-[#ffcb05] font-black text-[1.15rem] md:text-3xl mt-1 tracking-tighter whitespace-nowrap">S/. 99.00</span>
-                    </div>
+                <div class="flex-1 group">
+                    <img src="./assets/img/04_estuche_abierto_vertical.jpg" class="w-full rounded-2xl shadow-lg group-hover:scale-105 transition-transform" alt="Set Completo Mancuernas">
                 </div>
 
-                <!-- CARD 2 (Most Popular / Lifted) -->
-                <div class="bg-gradient-to-b from-[#0b6436] to-[#07391d] rounded-2xl p-2 pb-3 text-center relative mt-10 border-2 border-[#1bac60] shadow-[0_10px_25px_rgba(0,0,0,0.5)] transform -translate-y-2">
-                    <img src="./assets/img/01_precios_2_unidades.png" class="absolute -top-12 left-1/2 transform -translate-x-1/2 w-[85px] drop-shadow-xl z-20" alt="2 unidades oregano">
-                    <div class="mt-[2.5rem] flex flex-col items-center justify-center">
-                        <span class="text-white font-black text-[1rem] md:text-2xl leading-none mt-1">2 unidades</span>
-                        <span class="text-green-300 font-bold text-[0.6rem] md:text-sm mt-1">(300 cápsulas)</span>
-                        <span class="text-[#ffcb05] font-black text-[1.4rem] md:text-4xl mt-1 tracking-tighter drop-shadow-md whitespace-nowrap">S/. 169.00</span>
-                    </div>
-                </div>
+                <div class="flex-1 text-center md:text-left">
+                    <p class="text-brand-primary font-black uppercase tracking-widest text-sm mb-2">Incluye Maletín York</p>
+                    <h4 class="text-white text-4xl font-black mb-4">Set 20kg Cromado</h4>
+                    <ul class="text-gray-400 space-y-2 mb-8 font-medium">
+                        <li>• 12 Discos de Acero Cromado</li>
+                        <li>• 2 Barras de 35cm cada una</li>
+                        <li>• 1 Conector para Barra Larga</li>
+                        <li>• 4 Seguros de Estrella</li>
+                    </ul>
 
-                <!-- CARD 3 -->
-                <div class="bg-gradient-to-b from-[#0b6436] to-[#07391d] rounded-2xl p-2 pb-3 text-center relative mt-12 border-2 border-[#1bac60] shadow-[0_5px_15px_rgba(0,0,0,0.3)]">
-                    <img src="./assets/img/01_precios_3_unidades.png" class="absolute -top-12 left-1/2 transform -translate-x-1/2 w-[70px] drop-shadow-xl z-20" alt="3 unidades oregano">
-                    <div class="mt-4 flex flex-col items-center justify-center">
-                        <span class="text-white font-black text-sm md:text-xl leading-none">3 unidades</span>
-                        <span class="text-green-300 font-bold text-[0.6rem] md:text-sm mt-1">(450 cápsulas)</span>
-                        <span class="text-[#ffcb05] font-black text-[1.15rem] md:text-3xl mt-1 tracking-tighter whitespace-nowrap">S/. 239.00</span>
+                    <div class="flex flex-col mb-8">
+                        <span class="text-gray-500 line-through text-xl font-bold italic mb-1">Precio Real: S/. 250</span>
+                        <div class="flex items-center justify-center md:justify-start gap-4">
+                            <span class="text-[#ffcb05] font-black text-6xl drop-shadow-lg">S/. 160</span>
+                            <span class="bg-red-600 text-white text-xs font-black py-1 px-3 rounded-full animate-pulse">-36% OFF</span>
+                        </div>
                     </div>
-                </div>
 
+                    <a href="https://wa.me/51937076421" class="block w-full bg-brand-primary text-brand-dark text-center py-5 rounded-2xl font-black text-2xl hover:bg-white transition-colors uppercase tracking-widest">
+                        ¡LO QUIERO YA!
+                    </a>
+                </div>
             </div>
 
-            <!-- TRUST ICONS "envío gratis" & "paga contra entrega" under cards -->
-            <div class="bg-[#dbf3e5] rounded-full mx-auto w-11/12 mt-6 py-2 px-4 flex justify-around items-center border border-[#118446] shadow-sm mb-4">
-                <div class="flex items-center gap-1">
-                    <svg class="w-6 h-6 md:w-8 md:h-8 text-[#0a562c] drop-shadow-sm" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
-                        <path d="M3 4a1 1 0 00-1 1v10h1.25a2.5 2.5 0 014.5 0H11.25a2.5 2.5 0 014.5 0H17v-4.724a2 2 0 00-.586-1.414l-2.69-2.69A2 2 0 0012.31 6H11V5a1 1 0 00-1-1H3zm9 2h.31l2.69 2.69c.125.125.187.3.187.48.069.176.103.364.103.554H12V6z" />
-                    </svg>
-                    <span class="text-[#0a562c] font-black text-xs md:text-lg uppercase tracking-wider">envío gratis</span>
+            <!-- TRUST ICONS -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16 w-full max-w-5xl">
+                <div class="bg-neutral-800/50 p-6 rounded-2xl border border-white/5 flex flex-col items-center text-center">
+                    <div class="text-brand-primary mb-3">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+                    </div>
+                    <span class="text-white font-bold uppercase text-xs tracking-widest">Paga en Casa</span>
                 </div>
-                <div class="flex items-center gap-1">
-                    <svg class="w-6 h-6 md:w-8 md:h-8 text-[#0a562c] drop-shadow-sm" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd" />
-                    </svg>
-                    <span class="text-[#0a562c] font-black text-xs md:text-lg uppercase tracking-wider">paga contra entrega</span>
+                <div class="bg-neutral-800/50 p-6 rounded-2xl border border-white/5 flex flex-col items-center text-center">
+                    <div class="text-brand-primary mb-3 font-black text-2xl">S/ 20</div>
+                    <span class="text-white font-bold uppercase text-xs tracking-widest">Envío Shalom</span>
+                </div>
+                <div class="bg-neutral-800/50 p-6 rounded-2xl border border-white/5 flex flex-col items-center text-center">
+                    <div class="text-brand-primary mb-3">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                    </div>
+                    <span class="text-white font-bold uppercase text-xs tracking-widest">Garantía York</span>
+                </div>
+                <div class="bg-neutral-800/50 p-6 rounded-2xl border border-white/5 flex flex-col items-center text-center">
+                    <div class="text-brand-primary mb-3">
+                        <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <span class="text-white font-bold uppercase text-xs tracking-widest">Entrega Rápida</span>
                 </div>
             </div>
             
