@@ -1,0 +1,12 @@
+# Git ignore for Landing Page
+
+# Python files
+*.py
+__pycache__/
+
+# Log files
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db

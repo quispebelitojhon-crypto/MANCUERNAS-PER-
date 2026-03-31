@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Siente La Diferencia</title>
+    <!-- Incluimos Tailwind directamente si se prueba aislado, aunque master index lo maneja -->
+</head>
+
+<body class="antialiased text-gray-800">
+    <style>
+        /* CORE ORBIT KINETICS */
+        @keyframes orbit {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        @keyframes counter-spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(-360deg); }
+        }
+
+        .animate-orbit-ring {
+            animation: orbit 50s linear infinite;
+        }
+        
+        .satellite-card {
+            animation: counter-spin 50s linear infinite;
+            transform-origin: center;
+        }
+
+        .orbit-container:hover .animate-orbit-ring,
+        .orbit-container:hover .satellite-card {
+            animation-play-state: paused;
+        }
+    </style>
+
+    <!-- BEGIN: MainContainer Module 03 -->
+    <div class="relative w-full overflow-hidden bg-[#dcefe1] py-12 md:py-20" data-purpose="module-03-circle">
+        
+        <!-- Subtle Background Leaves Decor (Optional CSS Shapes) -->
+        <div class="absolute inset-0 pointer-events-none opacity-10">
+            <svg class="absolute top-0 right-[-10%] w-[30rem] h-[30rem] text-[#0c492b]" fill="currentColor" viewBox="0 0 200 200">
+                <path d="M41.7,-68.8C54.4,-61.2,65.3,-49.5,73.1,-36.1C80.8,-22.7,85.4,-7.6,83.9,7.1C82.3,21.8,74.7,36,64.2,47.7C53.7,59.3,40.3,68.3,25.3,74.3C10.3,80.3,-6.2,83.3,-21.5,79.5C-36.8,75.7,-50.9,65.2,-61.6,52.3C-72.3,39.4,-79.6,24.2,-81.4,8.5C-83.3,-7.2,-79.7,-23.4,-71.4,-36.8C-63,-50.2,-49.9,-60.8,-36,-67.6C-22.2,-74.3,-7.5,-77.2,7.1,-74.6C21.7,-72,36.5,-63.9,41.7,-68.8Z" transform="translate(100 100) scale(1.1)"></path>
+            </svg>
+            <svg class="absolute bottom-[-10%] left-[-10%] w-[40rem] h-[40rem] text-[#0c492b]" fill="currentColor" viewBox="0 0 200 200">
+                <path d="M42.7,-67.4C55.6,-61.9,66.6,-50.6,74.7,-37.4C82.8,-24.1,88,-8.8,85.5,5.3C82.9,19.3,72.6,32,61.5,42.5C50.3,53,38.2,61.2,24.5,67.7C10.8,74.1,-4.6,78.8,-19.7,76.5C-34.7,74.2,-49.4,64.8,-60.3,52.5C-71.2,40.1,-78.3,24.8,-80.7,8.8C-83.1,-7.2,-80.7,-23.8,-72.8,-37.2C-64.8,-50.7,-51.3,-61,-37.4,-66.3C-23.4,-71.6,-9.1,-71.9,5.4,-71.5C19.9,-71.1,39.8,-70,42.7,-67.4Z" transform="translate(100 100) scale(1.2)"></path>
+            </svg>
+        </div>
+
+        <!-- Header Section -->
+        <div class="relative z-10 w-full text-center px-4 mb-4 md:mb-12">
+            <h2 class="text-[#0c492b] text-[2.7rem] md:text-[5rem] font-black uppercase tracking-tighter leading-[0.9]">
+                SIENTE LA DIFERENCIA
+            </h2>
+            <h3 class="text-[#1fac5f] md:text-[#188a4b] text-base md:text-2xl font-bold italic tracking-wide mt-1">
+                DESDE LOS PRIMEROS DÍAS
+            </h3>
+        </div>
+
+        <!-- Orbit Engine Container -->
+        <!-- Usamos p-10 en móvil para evitar que los elementos que giran toquen el borde de la pantalla -->
+        <div class="relative z-20 w-full max-w-[380px] md:max-w-[850px] aspect-square mx-auto mt-12 mb-10 md:mb-20 orbit-container">
+            
+            <!-- Static Product (Center) -->
+            <!-- Empaque con sombra blanca fuerte para resaltarlo sobre la línea -->
+            <div class="absolute inset-0 flex items-center justify-center z-10 pointer-events-none">
+                <img src="./assets/img/03_oil_of_oregano_pouch.png" alt="Oil of Oregano Pouch" class="w-[50%] md:w-[45%] drop-shadow-[0_15px_25px_rgba(255,255,255,0.8)] filter contrast-105 z-10 relative">
+            </div>
+
+            <!-- The Spinning Track -->
+            <!-- En móvil el track es del tamaño casi total menos 8%, en desktop dejamos más margen -->
+            <div class="absolute inset-[6%] md:inset-[12%] rounded-full border-[2.5px] border-[#0c492b] border-opacity-80 animate-orbit-ring z-20">
+                
+                <!-- Satellite 1 (Top Center) -->
+                <!-- x: 50%, y: 0% -->
+                <div class="absolute satellite-card w-[105px] md:w-[155px]" style="top: 0%; left: 50%;">
+                    <div class="relative bg-[#0c492b] text-white text-center rounded-[1rem] p-1 pb-3 pt-8 md:pt-14 shadow-xl border-b-[3px] border-black/30">
+                        <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-[2.6rem] h-[2.6rem] md:w-[3.5rem] md:h-[3.5rem] bg-[#1fac5f] flex items-center justify-center rounded-full border-[3px] border-[#0c492b] shadow-md z-20">
+                            <!-- Heart Icon -->
+                            <svg class="w-4 h-4 md:w-6 md:h-6 text-white drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path></svg>
+                        </div>
+                        <p class="font-extrabold text-[0.43rem] md:text-[0.65rem] uppercase leading-tight tracking-tight px-1">FORTALECE TU<br/>SISTEMA<br/>INMUNE</p>
+                    </div>
+                </div>
+
+                <!-- Satellite 2 (Top Right equivalent: 30 deg up from right) -->
+                <!-- x: 93.3%, y: 25% -->
+                <div class="absolute satellite-card w-[105px] md:w-[155px]" style="top: 25%; left: 93.3%;">
+                    <div class="relative bg-[#0c492b] text-white text-center rounded-[1rem] p-1 pb-3 pt-8 md:pt-14 shadow-xl border-b-[3px] border-black/30">
+                        <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-[2.6rem] h-[2.6rem] md:w-[3.5rem] md:h-[3.5rem] bg-[#1fac5f] flex items-center justify-center rounded-full border-[3px] border-[#0c492b] shadow-md z-20">
+                            <!-- Bug/Cross Icon -->
+                            <svg class="w-4 h-4 md:w-6 md:h-6 text-white drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2A10 10 0 1022 12 10 10 0 0012 2zm1 15h-2v-2h2zm0-4h-2V7h2z"></path></svg>
+                        </div>
+                        <p class="font-extrabold text-[0.43rem] md:text-[0.65rem] uppercase leading-tight tracking-tight px-1">COMBATE VIRUS,<br/>BACTERIAS Y<br/>HONGOS<br/>NATURALMENTE</p>
+                    </div>
+                </div>
+
+                <!-- Satellite 3 (Bottom Right equivalent) -->
+                <!-- x: 93.3%, y: 75% -->
+                <div class="absolute satellite-card w-[105px] md:w-[155px]" style="top: 75%; left: 93.3%;">
+                    <div class="relative bg-[#0c492b] text-white text-center rounded-[1rem] p-1 pb-3 pt-8 md:pt-14 shadow-xl border-b-[3px] border-black/30">
+                        <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-[2.6rem] h-[2.6rem] md:w-[3.5rem] md:h-[3.5rem] bg-[#1fac5f] flex items-center justify-center rounded-full border-[3px] border-[#0c492b] shadow-md z-20">
+                            <!-- Lightning Icon -->
+                            <svg class="w-4 h-4 md:w-6 md:h-6 text-white drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M11 21h-1l1-7H7.5c-.58 0-.57-.32-.38-.66.19-.34.05-.08.16-.28L11.5 2h1l-1 7h3.5c.49 0 .56.33.47.51l-.07.15C12.96 14.55 11 21 11 21z"></path></svg>
+                        </div>
+                        <p class="font-extrabold text-[0.43rem] md:text-[0.65rem] uppercase leading-tight tracking-tight px-1">AUMENTA TU<br/>ENERGÍA Y<br/>BIENESTAR<br/>DIARIO</p>
+                    </div>
+                </div>
+
+                <!-- Satellite 4 (Bottom Center) -->
+                <!-- x: 50%, y: 100% -->
+                <div class="absolute satellite-card w-[105px] md:w-[155px]" style="top: 100%; left: 50%;">
+                    <div class="relative bg-[#0c492b] text-white text-center rounded-[1rem] p-1 pb-3 pt-8 md:pt-14 shadow-xl border-b-[3px] border-black/30">
+                        <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-[2.6rem] h-[2.6rem] md:w-[3.5rem] md:h-[3.5rem] bg-[#1fac5f] flex items-center justify-center rounded-full border-[3px] border-[#0c492b] shadow-md z-20">
+                            <!-- Leaf Icon -->
+                            <svg class="w-4 h-4 md:w-6 md:h-6 text-white drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66l.95-2.3c.48.17.96.3 1.34.3C12 20 22 18 22 8c0-3-2-5-6-5-3 0-5 2-5 5H9c0-3.5 2.5-6.5 6-7 4 .5 8 3.5 8 8 0 8.5-8.5 10.5-12.5 10.5-.32 0-.64-.02-.95-.06.77-1.8 1.4-3.55 2.64-5.07C14.5 14.5 16 11.5 17 8z"></path></svg>
+                        </div>
+                        <p class="font-extrabold text-[0.43rem] md:text-[0.65rem] uppercase leading-tight tracking-tight px-1">100% NATURAL,<br/>SIN QUÍMICOS<br/>NI ADITIVOS</p>
+                    </div>
+                </div>
+
+                <!-- Satellite 5 (Bottom Left) -->
+                <!-- x: 6.7%, y: 75% -->
+                <div class="absolute satellite-card w-[105px] md:w-[155px]" style="top: 75%; left: 6.7%;">
+                    <div class="relative bg-[#0c492b] text-white text-center rounded-[1rem] p-1 pb-3 pt-8 md:pt-14 shadow-xl border-b-[3px] border-black/30">
+                        <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-[2.6rem] h-[2.6rem] md:w-[3.5rem] md:h-[3.5rem] bg-[#1fac5f] flex items-center justify-center rounded-full border-[3px] border-[#0c492b] shadow-md z-20">
+                            <!-- Fire Icon -->
+                            <svg class="w-4 h-4 md:w-6 md:h-6 text-white drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M17.5 11.2c-.23 0-.46.04-.68.1-.19-3.23-2.6-5.87-5.74-6.22-.05-.01-.1-.01-.15-.01-3.26 0-5.91 2.65-5.91 5.91 0 1.6.64 3.05 1.68 4.1.25.26.68.21.87-.1.3-.5.7-1 1.2-1.39C7.8 12.65 7 11.2 7 9.5c0-2.76 2.24-5 5-5s5 2.24 5 5c0 .28-.02.55-.07.82.72-.5 1.6-.82 2.57-.82 2.48 0 4.5 2.02 4.5 4.5S21.98 18.5 19.5 18.5h-5.2c-.39 0-.7-.31-.7-.7s.31-.7.7-.7h5.2c1.71 0 3.1-1.39 3.1-3.1s-1.39-3.1-3.1-3.1z"></path></svg>
+                        </div>
+                        <p class="font-extrabold text-[0.43rem] md:text-[0.65rem] uppercase leading-tight tracking-tight px-1">DISMINUYE<br/>INFLAMACIONES<br/>Y ALERGIAS</p>
+                    </div>
+                </div>
+
+                <!-- Satellite 6 (Top Left) -->
+                <!-- x: 6.7%, y: 25% -->
+                <div class="absolute satellite-card w-[105px] md:w-[155px]" style="top: 25%; left: 6.7%;">
+                    <div class="relative bg-[#0c492b] text-white text-center rounded-[1rem] p-1 pb-3 pt-8 md:pt-14 shadow-xl border-b-[3px] border-black/30">
+                        <div class="absolute -top-5 left-1/2 transform -translate-x-1/2 w-[2.6rem] h-[2.6rem] md:w-[3.5rem] md:h-[3.5rem] bg-[#1fac5f] flex items-center justify-center rounded-full border-[3px] border-[#0c492b] shadow-md z-20">
+                            <!-- Wind Pattern Icon -->
+                            <svg class="w-4 h-4 md:w-6 md:h-6 text-white drop-shadow-sm" fill="currentColor" viewBox="0 0 24 24"><path d="M4 10h12a2 2 0 10-2-2H4v2zm0 4h14a2 2 0 10-2-2H4v2zm0 4h10a2 2 0 10-2-2H4v2z"></path></svg>
+                        </div>
+                        <p class="font-extrabold text-[0.43rem] md:text-[0.65rem] uppercase leading-tight tracking-tight px-1">MEJORA TU<br/>SALUD<br/>RESPIRATORIA Y<br/>DIGESTIVA</p>
+                    </div>
+                </div>
+
+            </div> <!-- End Orbit Track -->
+        </div>
+
+    </div>
+    <!-- END: MainContainer -->
+
+</body>
+</html>

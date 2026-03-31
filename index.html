@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Landing Page Oregano - Unificada</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    
+    <!-- Configuración Global combinada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            red: '#e02424',
+                            green: '#1b4332',
+                            lightGreen: '#eefcf5',
+                            cardGreen: '#d8f3dc',
+                            brown: '#9c6644',
+                            dark: '#1c5225', 
+                            light: '#e6f2eb', 
+                            'dark-green': '#1b4332',
+                            'gold': '#EAB308',
+                            'vibrant-green': '#22c55e',
+                            'text-dark': '#334155'
+                        },
+                        'custom-light-green': '#E8F6EE',
+                        'custom-dark-green': '#175C34',
+                        'bg-mint': '#e8f3ec',
+                        'text-dark-green': '#1a4e28',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                        serifItalic: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Fuentes Globales Importadas -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,500&family=Playfair+Display:ital@1&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <style>
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc; 
+        }
+        
+        /* Estilos personalizados heredados comunes */
+        .shadow-popular { box-shadow: 0 10px 25px -5px rgba(27, 67, 50, 0.3); }
+        .bg-custom-red { background-color: #e52321; }
+        
+        /* Animación de carga */
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #1b4332;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        
+        /* Ajuste para que las vistas no se amontonen perdiendo sus paddings originales */
+        .imported-section {
+            width: 100%;
+            overflow-x: hidden;
+        }
+        
+        /* Ocultar repetido del header de navegacion si se duplicaron en algunos archivos (Index6) */
+        .imported-section [data-purpose="main-navigation"] {
+            display: none !important;
+        }
+    </style>
+</head>
+
+<body class="antialiased text-gray-800 flex flex-col min-h-screen">
+    <!-- BEGIN: Top Banner -->
+    <div class="bg-brand-red text-white text-center py-2 text-xs font-semibold tracking-wider uppercase" data-purpose="top-banner">
+        CLIC AQUÍ - PAGA EN CASA | Envío Gratis - Pago Seguro
+    </div>
+    <!-- END: Top Banner -->
+    
+    <!-- BEGIN: Header -->
+    <header class="bg-white py-4 px-6 md:px-12 border-b border-gray-100 sticky top-0 z-50 shadow-sm transition-all" data-purpose="main-header">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="text-xl font-bold text-brand-green tracking-tight">Botanical Apothecary</div>
+        </div>
+    </header>
+    <!-- END: Header -->
+
+    <main class="flex-grow">
+        <!-- Contenedor donde se cargarán todas las páginas dinámicamente -->
+        <div id="landing-content">
+        <!-- Indicador de carga inicial -->
+        <div class="flex flex-col items-center justify-center py-20 min-h-screen" id="loading-indicator">
+            <div class="loader mb-4"></div>
+            <p class="text-brand-green font-semibold text-xl">Construyendo Landing Page...</p>
+        </div>
+    </div>
+
+    <!-- Script Orquestador -->
+    <script>
+        // Arreglo con el orden exacto de los archivos renombrados
+        const sections = [
+            "01_Hero_Beneficios_Comprar.html",
+            "02_Beneficios_Razones.html",
+            "03_Caracteristicas_Circulo.html",
+            "04_Beneficios_Perfil.html",
+            "05_Caracteristicas_Ingredientes.html",
+            "06_Testimonio_Autoridad.html",
+            "07_Instrucciones_Ofertas.html",
+            "08_Caracteristicas_Comparativa.html",
+            "09_Imagenes_Resultados.html",
+            "10_Testimonios_Clientes.html",
+            "11_PreguntasFrecuentes_OfertaFinal.html"
+        ];
+
+        const container = document.getElementById('landing-content');
+        
+        async function loadSections() {
+            try {
+                // Almacenaremos los divs aquí temporalmente
+                const fragment = document.createDocumentFragment();
+                let successfulLoads = 0;
+                
+                for (const file of sections) {
+                    const response = await fetch(file);
+                    
+                    if (!response.ok) {
+                        console.warn("No se pudo cargar: " + file);
+                        continue;
+                    }
+                    successfulLoads++;
+                    const text = await response.text();
+                    
+                    // Parsear el HTML como un documento virtual
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(text, 'text/html');
+                    
+                    // Tomar la etiqueta <body> de ese documento
+                    const bodyNode = doc.body;
+                    
+                    // Convertir ese <body> en un <div> envolvente para no perder sus clases de tailwind (ej. paddings, fondos)
+                    const wrapperDiv = document.createElement('div');
+                    wrapperDiv.innerHTML = bodyNode.innerHTML;
+                    
+                    // Transferir los atributos (classes, style) del body original al nuevo div
+                    for (let attr of bodyNode.attributes) {
+                        wrapperDiv.setAttribute(attr.name, attr.value);
+                    }
+                    wrapperDiv.classList.add('imported-section');
+                    
+                    // Agregarlo a nuestro fragmento
+                    fragment.appendChild(wrapperDiv);
+                }
+                
+                // Si todo fue bien y cargó al menos 1, reemplazamos el loading por el contenido real
+                if (successfulLoads > 0) {
+                    container.innerHTML = '';
+                    container.appendChild(fragment);
+                } else {
+                    throw new Error("No se encontró ningún archivo para cargar.");
+                }
+                
+            } catch (error) {
+                console.error("Error cargando archivos: ", error);
+                
+                container.innerHTML = `
+                <div class="max-w-xl mx-auto mt-20 p-8 bg-red-50 text-red-800 border-l-4 border-red-500 rounded-lg shadow-sm">
+                    <h2 class="text-2xl font-bold mb-2">Error de Permisos del Navegador (CORS)</h2>
+                    <p class="mb-4">Has abierto este archivo directo en el navegador dando doble clic, lo cual bloquea que JavaScript pueda leer otras carpetas locales por seguridad.</p>
+                    <p class="font-bold">Solución Fácil:</p>
+                    <p>En Visual Studio Code, instala la extensión <strong>"Live Server"</strong>, da clic derecho en este <code>index.html</code> y selecciona <strong>"Open with Live Server"</strong>.</p>
+                </div>`;
+            }
+        }
+
+        // Iniciar el proceso al instante
+        loadSections();
+    </script>
+    </main>
+
+    <!-- BEGIN: Footer -->
+    <footer class="bg-brand-lightGreen py-12 border-t border-gray-200 mt-auto" data-purpose="main-footer">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+            <!-- Brand Info -->
+            <div class="col-span-1">
+                <h4 class="text-lg font-bold text-brand-green mb-4">Botanical Apothecary</h4>
+                <p class="text-sm text-gray-600 mb-6">
+                    Nuestra misión es llevar la pureza de la naturaleza a tu hogar con estándares de grado farmacéutico.
+                    Calidad garantizada en cada gota.
+                </p>
+                <div class="flex items-center space-x-4 text-sm text-gray-600 font-semibold">
+                    <div class="flex items-center space-x-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                            <path
+                                d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                        </svg>
+                        <span>Olva Courier</span>
+                    </div>
+                    <div class="flex items-center space-x-1">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"
+                                stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+                        </svg>
+                        <span>Shalom</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Legal Links -->
+            <div class="col-span-1 md:pl-12">
+                <h4 class="text-sm font-bold text-brand-green mb-4 uppercase tracking-wider">Legal</h4>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li><a class="hover:text-brand-green transition" href="#">Política de Privacidad</a></li>
+                    <li><a class="hover:text-brand-green transition" href="#">Términos del Servicio</a></li>
+                </ul>
+            </div>
+            <!-- Support Links -->
+            <div class="col-span-1">
+                <h4 class="text-sm font-bold text-brand-green mb-4 uppercase tracking-wider">Ayuda</h4>
+                <ul class="space-y-2 text-sm text-gray-600">
+                    <li><a class="hover:text-brand-green transition" href="#">Info de Envío</a></li>
+                    <li><a class="hover:text-brand-green transition" href="#">Soporte de Contacto</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-xs text-gray-500 pt-8 border-t border-gray-200">
+            © 2024 Botanical Apothecary. Vitalidad Natural, Respaldada Científicamente.
+        </div>
+    </footer>
+    <!-- END: Footer -->
+
+    <!-- FLOATING CTA BAR (Bottom Sticky) -->
+    <div class="fixed bottom-0 left-0 w-full bg-[#c62222] text-white py-3 px-4 flex justify-center items-center shadow-[0_-4px_10px_rgba(0,0,0,0.3)] z-[100] cursor-pointer hover:bg-red-800 transition-colors border-t-4 border-[#a31a1b]">
+        <div class="flex items-center gap-3">
+            <svg class="w-8 h-8 md:w-10 md:h-10 text-white/90 drop-shadow-md" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z" />
+                <path d="M3 4a1 1 0 00-1 1v10h1.25a2.5 2.5 0 014.5 0H11.25a2.5 2.5 0 014.5 0H17v-4.724a2 2 0 00-.586-1.414l-2.69-2.69A2 2 0 0012.31 6H11V5a1 1 0 00-1-1H3zm9 2h.31l2.69 2.69c.125.125.187.3.187.48.069.176.103.364.103.554H12V6z" />
+            </svg>
+            <div class="flex flex-col">
+                <span class="text-base md:text-xl font-bold uppercase tracking-widest leading-none drop-shadow-md">CLIC AQUÍ - PAGA EN CASA</span>
+                <span class="text-[0.7rem] md:text-sm font-medium text-red-100 tracking-wide leading-none mt-1">Envio Gratis - Pago Seguro</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Padding extra al final del body para que el footer real no quede oculto detrás de la barra pegajosa -->
+    <style> body { padding-bottom: 74px; } </style>
+</body>
+</html>
