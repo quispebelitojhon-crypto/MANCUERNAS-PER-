@@ -4,7 +4,7 @@
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Landing Page Oregano - Unificada</title>
+    <title>Mancuernas Perú - El Gimnasio en tu Maletín</title>
     
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
@@ -128,7 +128,8 @@
                 let successfulLoads = 0;
                 
                 for (const file of sections) {
-                    const response = await fetch(file);
+                    // Cache busting para asegurar que los cambios se vean al instante
+                    const response = await fetch(`${file}?t=${new Date().getTime()}`);
                     
                     if (!response.ok) {
                         console.warn("No se pudo cargar: " + file);
